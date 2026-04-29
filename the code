@@ -1,0 +1,54 @@
+import React, { useState } from 'react';
+
+const App = () => {
+  const [page, setPage] = useState(1);
+  const [isMuted, setIsMuted] = useState(false);
+
+  // Character Interaction: Uses Browser's built-in Text-to-Speech
+  const talk = (message) => {
+    const utterance = new SpeechSynthesisUtterance(message);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  return (
+    <div style={{ textAlign: 'center', padding: '20px', background: '#f0f8ff', minHeight: '100vh' }}>
+      {/* Global Background Music */}
+      <audio autoPlay loop muted={isMuted}>
+        <source src="/assets/background-music.mp3" type="audio/mpeg" />
+      </audio>
+
+      <button onClick={() => setIsMuted(!isMuted)}>
+        {isMuted ? "🔇 Unmute Music" : "🔊 Mute Music"}
+      </button>
+
+      {/* Slide Navigation */}
+      <div style={{ marginTop: '30px' }}>
+        {/* Pages 1-79 logic: You can expand this pattern */}
+        {page === 1 && (
+          <div>
+            <h1>The Journeys Buddy</h1>
+            <img src="/assets/slide1.png" alt="Group" onClick={() => talk("Welcome to your journey!")} />
+            <button onClick={() => setPage(page + 1)}>Next ►</button>
+          </div>
+        )}
+
+        {/* Mission Logic Example (e.g., Page 16 - Deep Breathing) */}
+        {page === 16 && (
+          <div>
+            <h2>Mission 1: Deep Breaths</h2>
+            <p>For our first mission, take deep breaths in and out.</p>
+            <button onClick={() => setPage(page + 1)}>Next ►</button>
+          </div>
+        )}
+
+        {/* Add all 79 pages following the 'page === X' structure above */}
+        
+        {page > 1 && page <= 79 && (
+            <button onClick={() => setPage(page - 1)} style={{ marginRight: '10px' }}>◄ Previous</button>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default App;
